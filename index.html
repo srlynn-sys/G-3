@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Spring High School - Grade 3 Assessment</title>
+    <style>
+        :root {
+            --primary-blue: #002171;
+            --secondary-blue: #0d47a1;
+            --accent-blue: #1976d2;
+            --light-blue: #e8eaf6;
+            --white: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Pyidaungsu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-blue);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 33, 113, 0.2);
+            width: 100%;
+            max-width: 850px;
+            padding: 25px;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            cursor: pointer;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-blue);
+            transition: transform 0.2s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-size: 22px;
+            margin: 10px 0 5px 0;
+        }
+
+        h2 {
+            color: var(--secondary-blue);
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .timer-box {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--primary-blue);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .question-card {
+            background: #f4f6f9;
+            border-left: 4px solid var(--primary-blue);
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .options-group label {
+            font-weight: normal;
+            display: block;
+            margin: 4px 0;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Slide Viewer for Written Section */
+        .slide-container {
+            background-color: #f0f4f9;
+            border: 2px dashed var(--primary-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .slide-box {
+            display: none;
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .slide-box.active-slide {
+            display: block;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .slide-controls button {
+            width: 48%;
+            background-color: var(--accent-blue);
+        }
+
+        .view {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .score-box {
+            background-color: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #1b5e20;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header with working Direct Image Link -->
+    <div class="header">
+        <img src="https://lh3.googleusercontent.com/d/1gSWSQoHqhTq2tOY0tHj2i5oW6EPX9aCm" 
+             alt="Phoenix Spring High School Logo" class="logo" onclick="promptAdminCode()" title="Click Logo for Creator/Admin Access">
+        <h1>PHOENIX SPRING HIGH SCHOOL</h1>
+        <h2>Grade-3 Assessment Test (25 Marks)</h2>
+    </div>
+
+    <!-- 1. LANDING & TIMER VIEW -->
+    <div id="landing-view" class="view active">
+        <div id="status-title" style="text-align:center; font-size: 18px; font-weight:bold; color:var(--primary-blue);"></div>
+        <div class="timer-box" id="timer-display">Schedule စစ်ဆေးနေသည်...</div>
+
+        <div id="student-login-section" style="display: none;">
+            <div class="form-group">
+                <label for="student-select">ကျောင်းသား/သူ နာမည် ရွေးပါ:</label>
+                <select id="student-select" onchange="syncCodeFromSelect()">
+                    <option value="">-- ရွေးချယ်ပါ --</option>
+                    <option value="3B3-M01|မောင်မင်းသုခမျိုး">3B3-M01 - မောင်မင်းသုခမျိုး</option>
+                    <option value="3B3-M02|မောင်သုတ">3B3-M02 - မောင်သုတ</option>
+                    <option value="3B3-M03|မောင်ဘုန်းမြတ်မင်း">3B3-M03 - မောင်ဘုန်းမြတ်မင်း</option>
+                    <option value="3B3-F01|မမိုးပပယွန်း">3B3-F01 - မမိုးပပယွန်း</option>
+                    <option value="3B3-F02|မပြာသိုမိုးသက်">3B3-F02 - မပြာသိုမိုးသက်</option>
+                    <option value="3B3-F03|မခင်ဇေယျာကျော်">3B3-F03 - မခင်ဇေယျာကျော်</option>
+                    <option value="3B3-F04|မချစ်ခွန်းချို">3B3-F04 - မချစ်ခွန်းချို</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="student-code-input">သို့မဟုတ် Student ID / Code ရိုက်ထည့်ပါ:</label>
+                <input type="text" id="student-code-input" placeholder="ဥပမာ - 3B3-M01">
+            </div>
+
+            <button onclick="startExam()">Grade-3 စာမေးပွဲ ဖြေဆိုရန် ဝင်ရောက်မည်</button>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN SELECTOR VIEW -->
+    <div id="admin-view" class="view">
+        <h3 style="color:var(--primary-blue); text-align:center;">Creator / Admin Portal</h3>
+        <p style="text-align:center;">မေးခွန်း စစ်ဆေးလိုသော ဘာသာရပ်ကို ရွေးချယ်ပါ:</p>
+        <button onclick="launchExam('English', true)">Grade 3 English Assessment</button><br><br>
+        <button onclick="launchExam('Science', true)">Grade 3 Science Assessment</button><br><br>
+        <button onclick="launchExam('Social', true)">Grade 3 Social Studies Assessment</button>
+    </div>
+
+    <!-- 3. EXAM VIEW -->
+    <div id="exam-view" class="view">
+        <h2 id="exam-title" style="text-align:center; color:var(--primary-blue);"></h2>
+        <div id="student-info-tag" style="background:#e8eaf6; padding:10px; border-radius:6px; margin-bottom:15px; font-weight:bold;"></div>
+
+        <!-- Slide Section for Written Questions -->
+        <div id="slide-section" class="slide-container" style="display:none;">
+            <h4 style="margin:0 0 10px 0; color:var(--primary-blue);">အတို/အရှည် ရေးဖြေ မေးခွန်းများ (Slide ကြည့်ရန်)</h4>
+            <div id="slides-wrapper"></div>
+            <div class="slide-controls">
+                <button type="button" onclick="changeSlide(-1)">Anterior (ရှေ့)</button>
+                <button type="button" onclick="changeSlide(1)">Next (နောက်)</button>
+            </div>
+        </div>
+
+        <form id="quiz-form">
+            <div id="questions-container"></div>
+            <button type="button" onclick="submitExam()">အဖြေများ ပေးပို့မည်</button>
+        </form>
+    </div>
+
+    <!-- 4. RESULT VIEW -->
+    <div id="result-view" class="view">
+        <div class="score-box" id="result-details"></div>
+    </div>
+</div>
+
+<script>
+    const TELEGRAM_BOT_TOKEN = "8681561622:AAFdShNqZ4KPPC_zjIEFOSKf3tV0hlUwPNw";
+    const TELEGRAM_CHAT_ID = "5050699658";
+    const ADMIN_CODE = "254007";
+
+    let activeSubject = "";
+    let currentStudent = { id: "", name: "" };
+    let currentSlideIndex = 0;
+
+    // Student Database
+    const studentsMap = {
+        "3B3-M01": "မောင်မင်းသုခမျိုး",
+        "3B3-M02": "မောင်သုတ",
+        "3B3-M03": "မောင်ဘုန်းမြတ်မင်း",
+        "3B3-F01": "မမိုးပပယွန်း",
+        "3B3-F02": "မပြာသိုမိုးသက်",
+        "3B3-F03": "မခင်ဇေယျာကျော်",
+        "3B3-F04": "မချစ်ခွန်းချို"
+    };
+
+    // Timetable Schedule (August 2026)
+    const SCHEDULE = [
+        { subject: "English", start: new Date("2026-08-04T16:00:00").getTime(), end: new Date("2026-08-04T18:00:00").getTime() },
+        { subject: "Science", start: new Date("2026-08-05T16:00:00").getTime(), end: new Date("2026-08-05T18:00:00").getTime() },
+        { subject: "Social", start: new Date("2026-08-06T16:00:00").getTime(), end: new Date("2026-08-06T18:00:00").getTime() }
+    ];
+
+    // --- FULL QUESTION DATA ---
+    const englishQuestions = [
+        // Section A: Occupations
+        { id: "e1", title: "Section A (1): Fill in missing letters: S _ _ _ _ t (ကျောင်းသား)", options: ["Student", "Seller", "Singer"], answer: "Student" },
+        { id: "e2", title: "Section A (2): Fill in missing letters: t _ _ _ _ _ r (ဆရာ/မ)", options: ["teacher", "tailor", "trader"], answer: "teacher" },
+        { id: "e3", title: "Section A (3): Fill in missing letters: C _ _ k (စားဖိုမှူး)", options: ["Cook", "Clerk", "Chief"], answer: "Cook" },
+        { id: "e4", title: "Section A (4): Fill in missing letters: d _ _ _ _ r (ဆရာဝန်)", options: ["doctor", "driver", "dancer"], answer: "doctor" },
+        { id: "e5", title: "Section A (5): Fill in missing letters: f _ _ _ _ r (တောင်သူ)", options: ["farmer", "father", "fisherman"], answer: "farmer" },
+        // Section B: Sports
+        { id: "e6", title: "Section B (1): Name the sport (Running / အပြေး)", options: ["Running", "Judo", "Badminton", "Cycling"], answer: "Running" },
+        { id: "e7", title: "Section B (2): Name the sport (Judo / ဂျူးဒိုး)", options: ["Running", "Judo", "Badminton", "Cycling"], answer: "Judo" },
+        { id: "e8", title: "Section B (3): Name the sport (Badminton / ကြက်တောင်)", options: ["Running", "Judo", "Badminton", "Cycling"], answer: "Badminton" },
+        { id: "e9", title: "Section B (4): Name the sport (Cycling / စက်ဘီးစီး)", options: ["Running", "Judo", "Badminton", "Cycling"], answer: "Cycling" },
+        { id: "e10", title: "Section B (5): Favorite outdoor game?", options: ["Football", "Basketball", "Hide and seek"], answer: "Football" },
+        // Section C: Grammar
+        { id: "e11", title: "Section C (1): ___ is my best friend at school.", options: ["He", "Him"], answer: "He" },
+        { id: "e12", title: "Section C (2): The cat washed ___ paws after drinking milk.", options: ["its", "it"], answer: "its" },
+        { id: "e13", title: "Section C (3): She ___ playing badminton with her sister now.", options: ["is", "are"], answer: "is" },
+        { id: "e14", title: "Section C (4): They ___ absent from class yesterday.", options: ["were", "was"], answer: "were" },
+        { id: "e15", title: "Section C (5): I ___ two bicycles at home.", options: ["have", "has"], answer: "have" },
+        { id: "e16", title: "Section C (6): An elephant is ___ than a tiger.", options: ["bigger", "biggest"], answer: "bigger" },
+        { id: "e17", title: "Section C (7): She is the ___ girl in our class.", options: ["tallest", "taller"], answer: "tallest" },
+        { id: "e18", title: "Section C (8): Identify Noun in 'The clever doctor helped the patient.'", options: ["doctor", "clever"], answer: "doctor" },
+        { id: "e19", title: "Section C (9): Identify Verb in 'Birds fly high in the sky.'", options: ["fly", "sky"], answer: "fly" },
+        { id: "e20", title: "Section C (10): Identify Adjective in 'It is a sunny day today.'", options: ["sunny", "day"], answer: "sunny" }
+    ];
+
+    const scienceMCQs = [
+        // True/False (1pt x 5 = 5)
+        { id: "s1", title: "၁။ ဘူးသီးစားသုံးခြင်းသည် ရောဂါ ကာကွယ်စေသည်။", options: ["မှန်", "မှား"], answer: "မှန်" },
+        { id: "s2", title: "၂။ တိရစ္ဆာန်များသည် ရေကိုနည်းအမျိုးမျိုးဖြင့် မသောက်နိုင်ပါ။", options: ["မှန်", "မှား"], answer: "မှား" },
+        { id: "s3", title: "၃။ အပင်များ ရှင်သန်ကြီးထွားရန် သိုလှောင်ထားသည့် အစာများ မလိုအပ်ပါ။", options: ["မှန်", "မှား"], answer: "မှား" },
+        { id: "s4", title: "၄။ ဆင်သည် ရေကို နှာမောင်းမှစုပ်ယူပြီး ပါးစပ်ဖြင့်သောက်သည်။", options: ["မှန်", "မှား"], answer: "မှန်" },
+        { id: "s5", title: "၅။ အစာစားရာတွင် ဦးစွာ ပါးစပ်ဖြင့်မဝါးရပါ။", options: ["မှန်", "မှား"], answer: "မှား" },
+        // MCQs (1pt x 5 = 5)
+        { id: "s6", title: "၁။ စားသုံးခြင်းသည် ခွန်အားဖြစ်စေသည်။", options: ["(က) ရေ", "(ခ) ရုံးပတေသီး", "(ဂ) စပါးစေ့", "(ဃ) ထမင်း"], answer: "(ဃ) ထမင်း" },
+        { id: "s7", title: "၂။ အသက်ရှူရာတွင် ____ ပါသော လေကို ရှူသွင်းသည်။", options: ["(က) အောက်စီဂျင်", "(ခ) နိုက်ထရိုဂျင်", "(ဂ) ဟိုက်ဒရိုဂျင်", "(ဃ) ဟီလီယမ်"], answer: "(က) အောက်စီဂျင်" },
+        { id: "s8", title: "၃။ လူတို့၏ အစာလမ်းကြောင်းသည် ပါးစပ်မှ စတင်ပြီး ____ ၌ အဆုံးသတ်သည်။", options: ["(က) တင်ပါး", "(ခ) ဖင်", "(ဂ) စအိုဝ", "(ဃ) ပါးစပ်"], answer: "(ဂ) စအိုဝ" },
+        { id: "s9", title: "၄။ အပင်များသည် နေရောင်ခြည်၊ ရေ၊ မြေ နှင့် ____ ကိုမရှိမဖြစ်လိုအပ်သည်။", options: ["(က) လေ", "(ခ) မြေဩဇာ", "(ဂ) မီး", "(ဃ) ဓာတ်ငွေ့"], answer: "(က) လေ" },
+        { id: "s10", title: "၅။ အပင်များသည် စွန့်ပစ်ပစ္စည်းအဖြစ် ____ ကိုစွန့်ထုတ်သည်။", options: ["(က) ကာဗွန်ဒိုင်အောက်ဆိုဒ်", "(ခ) နိုက်ထရိုဂျင်အောက်ဆိုဒ်", "(ဂ) ကလိုရိုဖီး", "(ဃ) သစ်သီးများ"], answer: "(က) ကာဗွန်ဒိုင်အောက်ဆိုဒ်" }
+    ];
+
+    const scienceSlides = [
+        "<b>၃။ အောက်ပါတို့ကို စာအုပ်၌ ရေးဖြေပါ။ (Short Answer) [၁ ပုဒ် ၃ မှတ်စီ = ၉ မှတ်]</b><br><br>(က) အသက်ရှင်ဖို့ အစာအာဟာရနဲ့ ရေအပြင် ဘာတွေလိုအပ်ပါသလဲ။<br>(ခ) မုန့်ဝါးနေစဉ် ခံတွင်းမှ မည်သည့်အရာများထွက်လာသနည်း။<br>(ဂ) အစာလမ်းကြောင်းတွင် အဓိက မည်သည်တို့ ပါဝင်သနည်း။",
+        "<b>၄။ သင်သိထားသလောက် ပြည့်စုံစွာရေးပါ။ (Long Answer) [၆ မှတ်]</b><br><br>၁။ ရေသည် အဘယ်ကြောင့် သက်ရှိတို့၏ အသက်ရှင်နေထိုင်မှုအတွက် အရေးကြီးသော အခြေခံလိုအပ်ချက်ဖြစ်သနည်း။"
+    ];
+
+    const socialMCQs = [
+        // MCQs (1pt x 5 = 5)
+        { id: "so1", title: "၁။ ညောင်တုန်းမြို့၏ အရှေ့တောင်ဘက်တွင် မည်သည့်စေတီတော် တည်ရှိသနည်း။", options: ["(က) ရွှေမော်ဓောစေတီ", "(ခ) မိုးဟုတ်စေတီ", "(ဂ) ကမ္ဘာအေးစေတီ", "(ဃ) ရွှေတိဂုံစေတီ"], answer: "(ခ) မိုးဟုတ်စေတီ" },
+        { id: "so2", title: "၂။ ညောင်တုန်းမြို့ရှိ ထင်ရှားသောဈေးမှာ မည်သည့်ဈေးဖြစ်သနည်း။", options: ["(က) မြို့မဈေးကြီး", "(ခ) ညဈေး", "(ဂ) ဗိုလ်ချုပ်ဈေး", "(ဃ) သီရိမင်္ဂလာဈေး"], answer: "(က) မြို့မဈေးကြီး" },
+        { id: "so3", title: "၃။ ညောင်တုန်းမြို့၏ ထင်ရှားသော လုပ်ငန်းမှာ မည်သည့်လုပ်ငန်းဖြစ်သနည်း။", options: ["(က) ဆားချက်လုပ်ငန်း", "(ခ) ပန်းပဲလုပ်ငန်း", "(ဂ) ငှက်ပျောကြော်လုပ်ငန်း", "(ဃ) ရက်ကန်းလုပ်ငန်း"], answer: "(ဂ) ငှက်ပျောကြော်လုပ်ငန်း" },
+        { id: "so4", title: "၄။ ဝယ်ယူပြီးသော ငှက်ပျောသီးများကို မည်သို့ခွဲခြားထားရမည်နည်း။", options: ["(က) အကြီးနှင့်အသေး", "(ခ) အစိမ်းနှင့်အမှည့်", "(ဂ) အရှည်နှင့်အတို", "(ဃ) အပုပ်နှင့်အကောင်း"], answer: "(ခ) အစိမ်းနှင့်အမှည့်" },
+        { id: "so5", title: "၅။ ငှက်ပျောကြော် ကြော်သည့်အခါ မည်သည့်အရာကို လောင်စာအဖြစ် အသုံးပြုသနည်း။", options: ["(က) ဓာတ်ဆီ၊ ဒီဇယ်", "(ခ) ထင်း၊ စပါးခွံ", "(ဂ) မီးသွေး၊ ဖွဲပြာ", "(ဃ) လျှပ်စစ်မီး၊ ဂတ်စ်"], answer: "(ခ) ထင်း၊ စပါးခွံ" },
+        // True/False (1pt x 5 = 5)
+        { id: "so6", title: "၁။ ညောင်တုန်းမြို့တွင် အိမ်ထောင်စုပေါင်း ငါးထောင်ကျော် ရှိသည်။", options: ["မှန်", "မှား"], answer: "မှန်" },
+        { id: "so7", title: "၂။ ညောင်တုန်းမြို့ပတ်ဝန်းကျင်ရှိ လယ်ကွင်းများတွင် ဂျုံကို အဓိကထား စိုက်ပျိုးကြသည်။", options: ["မှန်", "မှား"], answer: "မှား" },
+        { id: "so8", title: "၃။ ငှက်ပျောသီးကို ခြစ်သည့်အခါ အဖတ်ကလေးများဖြစ်အောင် ခြစ်ရခြင်းမှာ စားကောင်းရန်ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: "မှား" },
+        { id: "so9", title: "၄။ ငှက်ပျောကြော် ကြော်သည့်အခါ စပါးခွံတို့ကို လောင်စာအဖြစ် အသုံးပြုရသည်။", options: ["မှန်", "မှား"], answer: "မှန်" },
+        { id: "so10", title: "၅။ ဇီးဖြူကျွန်းကျေးရွာမှ လူများသည် မြေဆီလွှာကောင်းမွန်သောကြောင့် စိုက်ပျိုးရေးလုပ်ငန်းကို လုပ်ကိုင်ကြသည်။", options: ["မှန်", "မှား"], answer: "မှန်" }
+    ];
+
+    const socialSlides = [
+        "<b>အပိုင်း (ဂ) မေးခွန်းများကို အကျဉ်းချုပ် ဖြေဆိုပါ (၁ ပုဒ် ၃ မှတ်စီ = ၁၅ မှတ်) [Slide 1]</b><br><br>၁။ စပါးမစိုက်ပျိုးမီ ပထမဦးဆုံး မည်သို့ပြုလုပ်ရသနည်း။<br>၂။ ငှက်ပျောသီးလှီးပြီးခါနီးတွင် လက်ကို အစေးမကပ်အောင် ဘာဖြင့် ဆေးရမည်နည်း။<br>၃။ လယ်ကွင်းထဲတွင် ရေများနေလျှင် မည်သို့ လုပ်ပေးရမည်နည်း။ အဘယ်ကြောင့်နည်း။",
+        "<b>အပိုင်း (ဂ) မေးခွန်းများကို အကျဉ်းချုပ် ဖြေဆိုပါ [Slide 2]</b><br><br>၄။ နွေရာသီတွင် ရေရှားပါးသည့်အတွက် ကန်ရေကို ဘာအဖြစ် အသုံးပြုကြသနည်း။<br>၅။ ကြော်ပြီးခါစ ငှက်ပျောကြော်ကို မည်သို့ ပြုလုပ်ရသနည်း။"
+    ];
+
+    window.onload = function() {
+        initTimer();
+    };
+
+    function initTimer() {
+        setInterval(() => {
+            const now = new Date().getTime();
+            let liveExam = null;
+            let upcomingExam = null;
+
+            for (let i = 0; i < SCHEDULE.length; i++) {
+                if (now >= SCHEDULE[i].start && now <= SCHEDULE[i].end) {
+                    liveExam = SCHEDULE[i];
+                    break;
+                }
+                if (now < SCHEDULE[i].start) {
+                    upcomingExam = SCHEDULE[i];
+                    break;
+                }
+            }
+
+            const title = document.getElementById("status-title");
+            const timer = document.getElementById("timer-display");
+            const loginSec = document.getElementById("student-login-section");
+
+            if (liveExam) {
+                title.innerText = `ယခုဖြေဆိုနိုင်သော ဘာသာရပ်: Grade 3 ${liveExam.subject}`;
+                timer.innerText = "ဖြေဆိုချိန် ကျန်ရှိချိန်: " + formatDuration(liveExam.end - now);
+                loginSec.style.display = "block";
+                activeSubject = liveExam.subject;
+            } else if (upcomingExam) {
+                title.innerText = `နောက်လာမည့် စာမေးပွဲ: Grade 3 ${upcomingExam.subject}`;
+                timer.innerText = "စတင်ရန် လိုသေးသည့်အချိန်: " + formatDuration(upcomingExam.start - now);
+                loginSec.style.display = "none";
+            } else {
+                title.innerText = "စာမေးပွဲ ရာသီ ပြီးဆုံးပါပြီ။";
+                timer.innerText = "Exams Completed";
+                loginSec.style.display = "none";
+            }
+        }, 1000);
+    }
+
+    function formatDuration(ms) {
+        let sec = Math.floor(ms / 1000);
+        let h = Math.floor(sec / 3600);
+        let m = Math.floor((sec % 3600) / 60);
+        let s = sec % 60;
+        return `${h}နာရီ ${m}မိနစ် ${s}စက္ကန့်`;
+    }
+
+    function syncCodeFromSelect() {
+        const val = document.getElementById("student-select").value;
+        if(val) {
+            document.getElementById("student-code-input").value = val.split("|")[0];
+        }
+    }
+
+    function promptAdminCode() {
+        const code = prompt("Creator / Admin Code ထည့်ပါ:");
+        if (code === ADMIN_CODE) {
+            alert("Creator Access အောင်မြင်ပါသည်။");
+            switchView("admin-view");
+        } else if (code !== null) {
+            alert("Code မှားယွင်းနေပါသည်။");
+        }
+    }
+
+    function startExam() {
+        const codeInput = document.getElementById("student-code-input").value.trim().toUpperCase();
+        if(!codeInput || !studentsMap[codeInput]) {
+            alert("မှန်ကန်သော Student ID/Code ကို ထည့်ပါ သို့မဟုတ် Dropdown မှ ရွေးပါ။");
+            return;
+        }
+        currentStudent.id = codeInput;
+        currentStudent.name = studentsMap[codeInput];
+
+        launchExam(activeSubject, false);
+    }
+
+    function launchExam(subject, isAdmin = false) {
+        activeSubject = subject;
+        if(isAdmin) {
+            currentStudent = { id: "ADMIN-CHECK", name: "Admin Inspector" };
+        }
+
+        document.getElementById("exam-title").innerText = `Grade-3 ${subject} Assessment Test`;
+        document.getElementById("student-info-tag").innerText = `Student ID: ${currentStudent.id} | နာမည်: ${currentStudent.name}`;
+
+        const qContainer = document.getElementById("questions-container");
+        qContainer.innerHTML = "";
+
+        let mcqs = [];
+        let slides = [];
+
+        if (subject === "English") {
+            mcqs = englishQuestions;
+        } else if (subject === "Science") {
+            mcqs = scienceMCQs;
+            slides = scienceSlides;
+        } else if (subject === "Social") {
+            mcqs = socialMCQs;
+            slides = socialSlides;
+        }
+
+        // Render Slide Section if applicable
+        const slideSec = document.getElementById("slide-section");
+        const slidesWrapper = document.getElementById("slides-wrapper");
+        slidesWrapper.innerHTML = "";
+
+        if (slides.length > 0) {
+            slideSec.style.display = "block";
+            slides.forEach((slideHtml, index) => {
+                slidesWrapper.innerHTML += `<div class="slide-box ${index === 0 ? 'active-slide' : ''}" id="slide-${index}">${slideHtml}</div>`;
+            });
+            currentSlideIndex = 0;
+        } else {
+            slideSec.style.display = "none";
+        }
+
+        // Render Questions
+        mcqs.forEach((q, idx) => {
+            let html = `<div class="question-card">
+                <div class="question-title">${idx + 1}. ${q.title}</div>
+                <div class="options-group">`;
+            q.options.forEach(opt => {
+                html += `<label><input type="radio" name="${q.id}" value="${opt}"> ${opt}</label>`;
+            });
+            html += `</div></div>`;
+            qContainer.innerHTML += html;
+        });
+
+        // English Guided Writing Area
+        if(subject === "English") {
+            qContainer.innerHTML += `
+                <div class="question-card">
+                    <div class="question-title">Section D: Guided Writing - My Family (5 Marks)</div>
+                    <p>Write 5 complete sentences about your family in your note book.</p>
+                </div>
+            `;
+        }
+
+        switchView("exam-view");
+    }
+
+    function changeSlide(direction) {
+        const slides = document.querySelectorAll(".slide-box");
+        if(slides.length === 0) return;
+
+        slides[currentSlideIndex].classList.remove("active-slide");
+        currentSlideIndex += direction;
+
+        if (currentSlideIndex < 0) currentSlideIndex = 0;
+        if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1;
+
+        slides[currentSlideIndex].classList.add("active-slide");
+    }
+
+    function submitExam() {
+        let mcqs = [];
+        let mcqMaxScore = 10;
+
+        if (activeSubject === "English") {
+            mcqs = englishQuestions;
+            mcqMaxScore = 20;
+        } else if (activeSubject === "Science") {
+            mcqs = scienceMCQs;
+        } else if (activeSubject === "Social") {
+            mcqs = socialMCQs;
+        }
+
+        let score = 0;
+        mcqs.forEach(q => {
+            const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+            if (checked && checked.value === q.answer) {
+                score += 1;
+            }
+        });
+
+        const resultHtml = `
+            <h3>ဖြေဆိုမှု အောင်မြင်ပါသည်။</h3>
+            <p><strong>ကျောင်းသား ID:</strong> ${currentStudent.id}</p>
+            <p><strong>ကျောင်းသား အမည်:</strong> ${currentStudent.name}</p>
+            <p><strong>ဘာသာရပ်:</strong> Grade 3 ${activeSubject}</p>
+            <hr>
+            <p><strong>Auto-Graded ရမှတ် (MCQs):</strong> ${score} / ${mcqMaxScore}</p>
+            <small>(စုစုပေါင်း စာမေးပွဲ ရမှတ် = ၂၅ မှတ်)</small>
+        `;
+
+        document.getElementById("result-details").innerHTML = resultHtml;
+
+        // Telegram Send
+        sendTelegram(currentStudent.id, currentStudent.name, activeSubject, score, mcqMaxScore);
+
+        switchView("result-view");
+    }
+
+    function sendTelegram(id, name, subject, score, maxScore) {
+        const text = `📝 *Phoenix Spring High School - Exam Submission*\n\n` +
+                     `👤 *Student ID:* ${id}\n` +
+                     `📛 *Name:* ${name}\n` +
+                     `📚 *Subject:* Grade 3 ${subject}\n` +
+                     `📊 *Auto-Graded Score:* ${score} / ${maxScore}\n` +
+                     `🎯 *Total Exam Marks:* 25 Marks\n` +
+                     `⏰ *Time:* ${new Date().toLocaleString()}`;
+
+        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: text,
+                parse_mode: 'Markdown'
+            })
+        }).catch(err => console.error("Telegram Error:", err));
+    }
+
+    function switchView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+    }
+</script>
+</body>
+</html>
